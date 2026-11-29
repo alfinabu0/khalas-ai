@@ -65,3 +65,4 @@ def test_invalid_channel_returns_422():
         json={"sender_id": "alice", "text": "hi", "channel": "sms"}
     )
     assert response.status_code == 422
+
