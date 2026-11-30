@@ -23,6 +23,7 @@ def test_first_message_has_count_1():
         json={"sender_id": "alice", "text": "hi", "channel": "telegram"},
     )
     assert response.status_code == 200
+    assert response.json()["text"] == "hi"
     assert response.json()["message_count"] == 1  # status 200, and message_count == 1
 
 

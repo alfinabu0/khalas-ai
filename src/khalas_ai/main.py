@@ -7,7 +7,7 @@ app = FastAPI()
 def health_check():
     return {"status": "healthy"}
 
-message_counts = {}
+message_counts: dict[tuple[str, str], int] = {}
 
 @app.post("/messages", response_model=MessageResponse)
 def create_message(message: IncomingMessage):
