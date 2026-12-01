@@ -1,8 +1,10 @@
-from fastapi.testclient import TestClient
-from khalas_ai.main import app, message_counts
 import pytest
+from fastapi.testclient import TestClient
+
+from khalas_ai.main import app, message_counts
 
 client = TestClient(app)
+
 
 @pytest.fixture(autouse=True)
 def reset_state():
@@ -10,6 +12,7 @@ def reset_state():
     message_counts.clear()
 
     yield
+
 
 def test_health():
     response = client.get("/health")
@@ -34,13 +37,14 @@ def test_message_count_increments_for_same_sender():
         json={"sender_id": "alice", "text": "hi", "channel": "telegram"},
     )
 
-    response2= client.post(
+    response2 = client.post(
         "/messages",
         json={"sender_id": "alice", "text": "hello", "channel": "telegram"},
     )
     # assert the first count is 1, the second is 2
     assert response1.json()["message_count"] == 1
     assert response2.json()["message_count"] == 2
+
 
 def test_channels_are_counted_separately():
     # post as alice on telegram, then as alice on whatsapp
@@ -60,10 +64,9 @@ def test_channels_are_counted_separately():
     assert response1.json()["message_count"] == 1
     assert response2.json()["message_count"] == 1
 
+
 def test_invalid_channel_returns_422():
     response = client.post(
-        "/messages",
-        json={"sender_id": "alice", "text": "hi", "channel": "sms"}
+        "/messages", json={"sender_id": "alice", "text": "hi", "channel": "sms"}
     )
     assert response.status_code == 422
-
